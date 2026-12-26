@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Management Board</title>
+<meta name="author" content="Aryanmouli Cherupalli">
+<meta name="description" content="Full stack project management board with teams, comments and live updates.">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Project Management Board</h1>
+      <p>Boards, teams, comments and live updates</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="live-badge" class="live-badge" title="Live update connection">connecting</span>
+    <label class="board-picker">Board
+      <select id="board-select" aria-label="Choose board"></select>
+    </label>
+    <button id="new-board-btn" class="btn btn-primary" type="button">New board</button>
+    <button id="activity-btn" class="btn" type="button">Activity</button>
+  </div>
+</header>
+
+<main>
+  <section class="board-head">
+    <div>
+      <h2 id="board-title">Loading board...</h2>
+      <p id="board-description" class="muted"></p>
+    </div>
+    <form id="add-list-form" class="inline-form">
+      <input id="new-list-title" type="text" maxlength="200" placeholder="New column name" aria-label="New column name">
+      <button class="btn" type="submit">Add column</button>
+    </form>
+  </section>
+
+  <section id="board" class="board" aria-label="Board columns"></section>
+  <p id="empty-state" class="empty" hidden>No boards yet. Create your first board to get started.</p>
+</main>
+
+<aside id="drawer" class="drawer" aria-label="Card details" hidden>
+  <button id="drawer-close" class="drawer-close" type="button" aria-label="Close card details">&times;</button>
+  <h3 id="drawer-title"></h3>
+  <p id="drawer-meta" class="muted"></p>
+  <div id="drawer-labels" class="labels"></div>
+  <p id="drawer-description"></p>
+  <form id="edit-card-form" class="stack-form">
+    <label>Assignee
+      <select id="edit-assignee"></select>
+    </label>
+    <label>Due date
+      <input id="edit-due" type="date">
+    </label>
+    <label>Labels (comma separated)
+      <input id="edit-labels" type="text" placeholder="backend, urgent">
+    </label>
+    <button class="btn btn-primary" type="submit">Save card</button>
+  </form>
+  <h4>Comments</h4>
+  <ul id="comment-list" class="comment-list"></ul>
+  <form id="comment-form" class="stack-form">
+    <textarea id="comment-body" rows="3" maxlength="5000" placeholder="Write a comment..." aria-label="Write a comment"></textarea>
+    <button class="btn btn-primary" type="submit">Add comment</button>
+  </form>
+</aside>
+
+<aside id="activity-panel" class="drawer" aria-label="Board activity" hidden>
+  <button id="activity-close" class="drawer-close" type="button" aria-label="Close activity">&times;</button>
+  <h3>Board activity</h3>
+  <ul id="activity-list" class="activity-list"></ul>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<footer>
+  <p>Built by Aryanmouli Cherupalli &middot; Python, SQLite, Server-Sent Events &middot; MIT License</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
