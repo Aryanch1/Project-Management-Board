@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-management-board"
+version = "1.0.0"
+description = "Full stack project management board with teams, comments and live updates (Python standard library only)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aryanmouli Cherupalli" }]
+keywords = ["project-management", "kanban", "sse", "sqlite", "full-stack"]
+dependencies = []
+
+[project.scripts]
+project-management-board = "board_app.server:main"
+
+[tool.setuptools]
+packages = ["board_app"]
